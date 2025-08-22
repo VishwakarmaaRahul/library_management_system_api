@@ -1,0 +1,36 @@
+1: Use the module style with your virtual environment
+
+python -m pytest --cov=libraries_database
+
+This avoids path issues and measures coverage for the entire libraries_database package.
+
+
+2: Run coverage for specific files
+
+python -m pytest --cov=libraries_database/models.py
+
+python -m pytest --cov=libraries_database/serializers.py
+
+3: Generate an HTML coverage report
+python -m pytest --cov=libraries_database --cov-report=html
+start htmlcov/index.html 
+
+4: Notes
+
+Make sure pytest-cov is installed in your virtual environment:
+pip install pytest-cov
+
+
+
+5 Create requirement.txt 
+uv pip compile pyproject.toml -o requirements.txt
+
+
+6 For dev server:
+$env:DJANGO_SETTINGS_MODULE="library_management_system.settings.development"
+python manage.py runserver
+
+
+7 For tests:
+$env:DJANGO_SETTINGS_MODULE=library_management_system.settings.testing
+pytest
